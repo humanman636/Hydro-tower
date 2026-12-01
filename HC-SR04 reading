@@ -1,0 +1,53 @@
+const int trigPin = 9;
+const int echoPin = 10;
+
+struct HCSR04Reading {
+  float distanceCm;
+  bool valid;
+};
+
+void beginHCSR04() {
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  digitalWrite(trigPin, LOW);
+}
+
+// Takes one measurement when called.
+HCSR04Reading readHCSR04() {
+  HCSR04Reading reading;
+
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  // Timeout after 30 ms if no echo is received.
+  unsigned long duration = pulseIn(echoPin, HIGH, 30000UL);
+
+  reading.valid = (duration > 0);
+  reading.distanceCm = reading.valid ? (duration * 0.0343f) / 2.0f : 0.0f;
+
+  return reading;
+}
+
+void setup() {
+  Serial.begin(9600);
+  beginHCSR04();
+}
+
+void loop() {
+  // Temporary test: take a reading about every 100 ms.
+  // In the main program, call readHCSR04() during its sensor interval.
+  HCSR04Reading reading = readHCSR04();
+
+  if (reading.valid) {
+    Serial.print("Distance: ");
+    Serial.print(reading.distanceCm);
+    Serial.println(" cm");
+  } else {
+    Serial.println("No echo received");
+  }
+
+  delay(100);
+}
