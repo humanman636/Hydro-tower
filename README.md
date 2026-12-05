@@ -8,6 +8,8 @@ Cyber Physical Systems final project — a small, single-level hydroponic tower 
 
 ![Hydroponic tower state diagram](docs/statediagram.png)
 
+![Hydroponic tower state diagram](docs/pump.png)
+
 ## Hardware list
 
 | Component | Model | Function | Arduino connection | Datasheet / reference |
