@@ -8,8 +8,6 @@ Cyber Physical Systems final project — a small, single-level hydroponic tower 
 
 ![Hydroponic tower state diagram](docs/statediagram.png)
 
-![Hydroponic tower state diagram](docs/Pump.png)
-
 ## Hardware list
 
 | Component | Model | Function | Arduino connection | Datasheet / reference |
@@ -38,6 +36,6 @@ Users can view sensor readings and alerts online and update system settings, inc
 4. Run the water pump according to the configured watering schedule.
 5. Make readings, alerts, and configuration available online over Wi-Fi.
 
-### Connection status
+### Connection 
 
-The Arduino port assignments are marked as **TBD** and will be updated after the final pin layout is selected.
+![Hydroponic tower state diagram](docs/Pump.png)
